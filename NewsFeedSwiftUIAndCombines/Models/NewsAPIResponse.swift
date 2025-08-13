@@ -1,0 +1,32 @@
+//
+//  NewsAPIResponse.swift
+//  NewsFeedSwiftUIAndCombines
+//
+//  Created by Ganesh Patil on 12/08/25.
+//
+
+import Foundation
+
+struct NewsAPIResponse: Codable {
+    let status: String
+    let totalResults: Int?
+    let articles: [Article]
+}
+
+struct Article: Codable, Identifiable, Equatable {
+    var id: String { url }
+    
+    let source: Source?
+    let author: String?
+    let title: String?
+    let description: String?
+    let url: String
+    let urlToImage: String?
+    let publishedAt: String?
+    let content: String?
+    
+    struct Source: Codable, Equatable {
+        let id: String?
+        let name: String?
+    }
+}
